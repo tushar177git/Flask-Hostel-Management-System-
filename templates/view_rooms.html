@@ -118,7 +118,7 @@ a:hover {
 
 <!-- Navbar -->
 <div class="navbar">
-    <a href="/dashboard/">Dashboard</a>
+    <a href="/admin/dashboard/">Dashboard</a>
 </div>
 
 <!-- Page Heading -->
@@ -148,20 +148,20 @@ a:hover {
 <td>{{room.rent}}</td>
 <td>
     {% if room.room_image %}
-        <img src="{{ room.room_image.url }}" alt="Room Image">
+        <img src="{{ url_for('media', filename=room.room_image) }}" alt="Room Image">
     {% else %}
         No image
     {% endif %}
 </td>
-<td><a href="{% url 'room_members' room.id %}">View</a></td>
-<td><a href="{% url 'delete_room' room.id %}">Delete</a></td>
+<td><a href="{{ url_for('room_members', id=room.id) }}">View</a></td>
+<td><a href="{{ url_for('delete_room', id=room.id) }}">Delete</a></td>
 </tr>
 {% endfor %}
 </table>
 
 <!-- Assign Room Link -->
 <div class="center-link">
-    <a href="{% url 'assign_room' %}">Assign Room</a>
+    <a href="/rooms/assign/">Assign Room</a>
 </div>
 
 </body>

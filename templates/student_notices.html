@@ -71,9 +71,9 @@
 <body>
 
 <div class="navbar">
-    <a href="/students/dashboard/">Dashboard</a>
+    <a href="/students/students/admin/dashboard/">Dashboard</a>
     <a href="/students/notices/">Notices</a>
-    <a href="{% url 'student_logout' %}">Logout</a>
+    <a href="/students/logout/">Logout</a>
 </div>
 
 <div class="container">
@@ -83,9 +83,9 @@
 <div class="notice">
     <h3>{{ notice.title }}</h3>
     <p>{{ notice.description }}</p>
-    <span>Posted on: {{ notice.date|date:"d M Y" }}</span>
+    <span>Posted on: {{ notice.date.strftime('%d %b %Y') }}</span>
 </div>
-{% empty %}
+{% else %}
 <p style="text-align:center;">No notices found.</p>
 {% endfor %}
 </div>

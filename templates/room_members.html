@@ -51,7 +51,7 @@ height:50px;
 <tr>
 
 <td>
-<img src="{{student.photo.url}}">
+<img src="{{ url_for('media', filename=student.photo) }}">
 </td>
 
 <td>{{student.name}}</td>

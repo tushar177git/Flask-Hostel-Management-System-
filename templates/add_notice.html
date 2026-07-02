@@ -153,14 +153,14 @@ button:hover::before {
 
 <!-- Navbar -->
 <div class="navbar">
-    <a href="/dashboard/">Dashboard</a>
+    <a href="/admin/dashboard/">Dashboard</a>
 </div>
 
 <!-- Add Notice Form -->
 <div class="container">
     <h2>Add Notice</h2>
     <form method="POST">
-        {% csrf_token %}
+        
         
         <label>Title</label>
         <input type="text" name="title" required>

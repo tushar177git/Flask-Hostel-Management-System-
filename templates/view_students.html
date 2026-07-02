@@ -112,7 +112,7 @@ a:hover {
 
 <!-- Navbar -->
 <div class="navbar">
-    <a href="/dashboard/">Dashboard</a>
+    <a href="/admin/dashboard/">Dashboard</a>
 </div>
 
 <!-- Page Heading -->
@@ -136,8 +136,8 @@ a:hover {
 <td>{{student.email}}</td>
 <td>{{student.phone}}</td>
 <td>{{student.room}}</td>
-<td><img src="{{student.photo.url}}" alt="Student Photo"></td>
-<td><a href="{{student.id_proof.url}}">View</a></td>
+<td><img src="{{ url_for('media', filename=student.photo) }}" alt="Student Photo"></td>
+<td><a href="{{ url_for('media', filename=student.id_proof) }}">View</a></td>
 <td><a href="/students/delete-student/{{student.id}}/">Delete</a></td>
 </tr>
 {% endfor %}

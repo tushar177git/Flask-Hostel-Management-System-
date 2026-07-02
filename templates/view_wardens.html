@@ -121,7 +121,7 @@ a:hover {
 
 <!-- Navbar -->
 <div class="navbar">
-    <a href="/dashboard/">Dashboard</a>
+    <a href="/admin/dashboard/">Dashboard</a>
 </div>
 
 <h2 style="text-align:center; margin-bottom:20px; color:#1E90FF;">Wardens</h2>
@@ -139,7 +139,7 @@ a:hover {
 
 {% for warden in wardens %}
 <tr>
-<td><img src="{{warden.photo.url}}"></td>
+<td><img src="{{ url_for('media', filename=warden.photo) }}"></td>
 <td>{{warden.name}}</td>
 <td>{{warden.email}}</td>
 <td>{{warden.phone}}</td>
